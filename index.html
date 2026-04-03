@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Portfolio Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #063f94; /* GitHub Dark Mode color */
+            --card-bg: #161b22;
+            --text-color: #84e66c;
+            --header-text: #f7faf6;
+            --accent-color: #58a6ff; /* GitHub Blue */
+            --border-color: #30363d;
+            --gap: 2rem;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* The main Grid Container */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 2fr; /* 2 columns: left is 1 part, right is 2 parts */
+            gap: var(--gap);
+            width: 100%;
+            max-width: 900px; /* Increased width for new layout */
+            align-items: center; /* Vertically centers the profile picture */
+        }
+
+        /* --- Left Column (Profile & GitHub) --- */
+        .profile-side {
+            display: flex;
+            flex-direction: column;
+            align-items: top; /* Centers items horizontally within the column */
+            justify-content: top;
+            text-align: center;
+            border-right: 1px solid var(--border-color); /* Separator line */
+            padding-right: var(--gap);
+        }
+
+        .profile-pic {
+            width: 200px; /* Adjust size as needed */
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover; /* Ensures image isn't stretched */
+            border: 4px solid var(--border-color);
+            margin-bottom: 1.5rem; /* Space below picture */
+        }
+
+        /* Reuse styling for the GitHub link, now inside the left column */
+        .left-link {
+            width: 100%;
+            max-width: 250px;
+            margin-top: 1rem;
+        }
+
+        /* --- Right Column (Content) --- */
+        .content-side {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; /* Aligns all content to the left of its column */
+            justify-content: center;
+        }
+
+        h1 {
+            color: var(--header-text);
+            font-size: 2.2rem;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #cbf145;
+            margin-bottom: 2rem;
+        }
+
+        /* Container for the remaining link buttons */
+        .links-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* --- Common Button Styling (Used in both columns) --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--card-bg);
+            color: var(--header-text);
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease-in-out;
+            gap: 10px; /* Space between icon and text */
+            width: 100%; /* Important for consistent button width */
+            cursor: pointer;
+        }
+
+        /* Add hover effect for all buttons */
+        .btn:hover {
+            border-color: #8b949e;
+            background-color: #21262d;
+            transform: translateY(-2px); /* Slight lift */
+        }
+
+        /* Specific style for the primary links */
+        .content-side .btn {
+            max-width: 400px;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            margin-top: 3rem;
+            grid-column: 1 / -1; /* Spans across both columns */
+            text-align: center;
+            font-size: 0.8rem;
+            color: #484f58;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1rem;
+        }
+
+        /* --- Responsiveness (For phones/tablets) --- */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr; /* Switch to a single column */
+                gap: 1.5rem;
+            }
+
+            .profile-side {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                padding-right: 0;
+                padding-bottom: 1.5rem;
+            }
+
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+            }
+
+            .content-side {
+                align-items: center;
+                text-align: center;
+            }
+
+            .links-group {
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="profile-side">
+            <img src="./Profile_pic.jpg" alt="Profile Picture" class="profile-pic">
+            
+            <div class="left-link">
+                <a href="https://github.com/polavarapuh" target="_blank" class="btn">
+                    GitHub Profile
+                </a>
+            </div>
+             <div class="left-link">
+                <a href="https://www.linkedin.com/in/harikrishna-polavarapu-b9893720a/" target="_blank" class="btn">
+                    LinkedIn Profile
+                </a>
+            </div>
+        </div>
+
+        <div class="content-side">
+            <h1>Cloud Project Hub</h1>
+            <p class="subtitle">A collection of my cloud-deployed applications.</p>
+
+            <div class="links-group">
+                <a href="https://cloud-dev76.netlify.app/" target="_blank" class="btn">
+                    🚀 Netlify Project
+                </a>
+                
+                <a href="https://fir-lab2-daeae.firebaseapp.com/" target="_blank" class="btn">
+                    🔥 Firebase Project
+                </a>
+            </div>
+            <p class="subtitle">Thanks for visiting my page. <br> I am a graduate student in Oklahoma City University in the stream of Computer Science.<br> Actively looking for a job where I can excell my skill and contribute to the growth in the organization.</p>
+        </div>
+
+        <div class="footer">
+            Designed for Cloud Projects • 2023
+        </div>
+    </div>
+
+</body>
+</html>
